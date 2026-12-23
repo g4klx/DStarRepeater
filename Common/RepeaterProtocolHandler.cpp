@@ -1,5 +1,5 @@
 /*
- *   Copyright (C) 2009-2014 by Jonathan Naylor G4KLX
+ *   Copyright (C) 2009-2014,2026 by Jonathan Naylor G4KLX
  *
  *   This program is free software; you can redistribute it and/or modify
  *   it under the terms of the GNU General Public License as published by
@@ -450,6 +450,10 @@ unsigned int CRepeaterProtocolHandler::readData(unsigned char* buffer, unsigned 
 		dataLen = length;
 
 	seqNo = m_buffer[7U];
+
+	// D-Star numbers frames 0-20: the threads' gap counting never ends for 21-31
+	if ((seqNo & 0x1FU) >= 21U)
+		return 0U;
 
 	::memcpy(buffer, m_buffer + 9U, dataLen);
 

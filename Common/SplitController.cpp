@@ -1,5 +1,5 @@
 /*
- *   Copyright (C) 2012-2014 by Jonathan Naylor G4KLX
+ *   Copyright (C) 2012-2014,2026 by Jonathan Naylor G4KLX
  *
  *   This program is free software; you can redistribute it and/or modify
  *   it under the terms of the GNU General Public License as published by
@@ -374,6 +374,8 @@ void CSplitController::receive()
 			unsigned int errors;
 			unsigned int length = m_handler.readData(ambe, DV_FRAME_MAX_LENGTH_BYTES, seqNo, errors);
 
+			if (length == 0U) continue;
+
 			for (unsigned int i = 0U; i < m_rxCount; i++) {
 				if (address.s_addr == m_rxAddresses[i].s_addr && port == m_rxPorts[i]) {
 					processAMBE(i, id, ambe, length, seqNo, (unsigned char)errors);
@@ -623,11 +625,11 @@ void CSplitController::processAMBE(unsigned int n, uint16_t id, const unsigned c
 		return;
 	}
 
-	m_inSeqNo = (seqNo & 0x3FU) + 1U;
+	m_inSeqNo = seqNo + 1U;
 	if (m_inSeqNo >= 21U)
 		m_inSeqNo = 0U;
 
-	CAMBESlot* slot = m_slots[seqNo & 0x3FU];
+	CAMBESlot* slot = m_slots[seqNo];
 
 	m_endTimer.start();
 

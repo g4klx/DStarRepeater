@@ -1,5 +1,5 @@
 /*
- *   Copyright (C) 2009-2014 by Jonathan Naylor G4KLX
+ *   Copyright (C) 2009-2014,2026 by Jonathan Naylor G4KLX
  *
  *   This program is free software; you can redistribute it and/or modify
  *   it under the terms of the GNU General Public License as published by
@@ -208,6 +208,10 @@ unsigned int CGatewayProtocolHandler::readData(unsigned char* buffer, unsigned i
 		dataLen = length;
 
 	seqNo = m_buffer[7U];
+
+	// D-Star numbers frames 0-20: processAMBE()'s gap counting never ends for 21-31
+	if ((seqNo & 0x1FU) >= 21U)
+		return 0U;
 
 	errors = m_buffer[8U];
 
