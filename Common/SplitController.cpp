@@ -625,11 +625,11 @@ void CSplitController::processAMBE(unsigned int n, uint16_t id, const unsigned c
 		return;
 	}
 
-	m_inSeqNo = seqNo + 1U;
+	m_inSeqNo = seqNo1 + 1U;
 	if (m_inSeqNo >= 21U)
 		m_inSeqNo = 0U;
 
-	CAMBESlot* slot = m_slots[seqNo];
+	CAMBESlot* slot = m_slots[seqNo1];
 
 	m_endTimer.start();
 
